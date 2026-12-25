@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Manrope, Playfair_Display } from "next/font/google"
 import CartDrawer from "@/components/CartDrawer";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import ProgressiveImages from "@/components/ProgressiveImages";
 import ScrollFx from "@/components/ScrollFx";
 import SmoothScroll from "@/components/SmoothScroll";
 import { StoreProvider } from "@/components/Store";
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="fr" className={`${serif.variable} ${display.variable} ${sans.variable}`}>
       <body>
         <StoreProvider>
+          <ProgressiveImages />
           <ScrollFx />
           <SmoothScroll />
           <div className="demo-bar"><b>MAQUETTE</b> — Proposition de site développée par Clodlin MANTSILA pour {BRAND.name}. Photos officielles issues des réseaux sociaux LOUATA. Prix, tailles et textes sont indicatifs.</div>

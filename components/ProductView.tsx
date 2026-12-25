@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useCallback, useRef, useState } from "react";
 import { flyToCart } from "@/lib/flyToCart";
 import { WA_LINK, collectionBySlug, type Product } from "@/lib/data";
 import Lightbox from "./Lightbox";
+import ProgressiveImage from "./ProgressiveImage";
 import { useStore } from "./Store";
 
 export default function ProductView({ p }: { p: Product }) {
@@ -33,13 +33,13 @@ export default function ProductView({ p }: { p: Product }) {
           <div className="pd-thumbs" role="tablist" aria-label="Photos">
             {p.images.map((src, i) => (
               <button key={src} role="tab" aria-selected={i === k} aria-current={i === k} onClick={() => setK(i)} aria-label={`Photo ${i + 1}`}>
-                <Image src={src} alt="" fill sizes="76px" />
+                <ProgressiveImage src={src} alt="" fill sizes="76px" />
               </button>
             ))}
           </div>
         )}
         <button ref={mainRef} className="pd-main" onClick={() => setZoom(k)} aria-label="Agrandir la photo">
-          {p.images.map((src, i) => <Image key={src} src={src} alt={i ? "" : p.name} fill priority={i === 0} sizes="(max-width:960px) 100vw, 560px" className={i === k ? "on" : undefined} />)}
+          {p.images.map((src, i) => <ProgressiveImage key={src} src={src} alt={i ? "" : p.name} fill preload={i === 0} loading={i === 0 ? "eager" : undefined} fetchPriority={i === 0 ? "high" : undefined} sizes="(max-width:960px) 100vw, 560px" className={i === k ? "on" : undefined} />)}
           <span className="zoom">Agrandir ⤢</span>
         </button>
       </div>

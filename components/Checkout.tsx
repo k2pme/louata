@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { SHIPPING, WA_LINK, productBySlug, type Zone } from "@/lib/data";
 import NkIcon from "./NkIcon";
+import ProgressiveImage from "./ProgressiveImage";
 import { useStore } from "./Store";
 
 type Pay = "momo" | "airtel" | "cod";
@@ -103,7 +103,7 @@ export default function Checkout() {
           const p = productBySlug(l.slug); if (!p) return null;
           return (
             <div className="line" key={l.slug + l.size}>
-              <div className="th"><Image src={p.images[0]} alt="" fill sizes="52px" /></div>
+              <div className="th"><ProgressiveImage src={p.images[0]} alt="" fill sizes="52px" /></div>
               <div><h4>{p.name}</h4><small>{l.qty} × taille {l.size}</small></div>
               <span>{fmt(p.price * l.qty)}</span>
             </div>

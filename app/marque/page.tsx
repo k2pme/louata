@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
+import ProgressiveImage from "@/components/ProgressiveImage";
 import Words from "@/components/Words";
 import { BRAND, COLLECTIONS, PRODUCTS, WA_LINK } from "@/lib/data";
 
@@ -29,7 +29,7 @@ export default function Marque() {
           </div>
           <div className="man-text">
             <figure className="photo-fig" data-sd="" style={{ aspectRatio: "4/5", maxHeight: 440, marginBottom: "1.6rem" }}>
-              <Image src="/photos/louata/fondatrice.jpg" alt={`${BRAND.founder}, fondatrice de ${BRAND.name}`} fill sizes="(max-width:960px) 100vw, 560px" />
+              <ProgressiveImage src="/photos/louata/fondatrice.jpg" alt={`${BRAND.founder}, fondatrice de ${BRAND.name}`} fill sizes="(max-width:960px) 100vw, 560px" />
               <figcaption>{BRAND.founder}, fondatrice</figcaption>
             </figure>
             <p className="rise" data-sd="">Fondée en {BRAND.founded} à {BRAND.city} par {BRAND.founder}, {BRAND.name} est née d&apos;une envie simple : proposer des vêtements qui célèbrent le savoir-faire congolais tout en restant modernes et faciles à porter.</p>

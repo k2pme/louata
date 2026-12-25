@@ -1,11 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { productBySlug } from "@/lib/data";
+import ProgressiveImage from "./ProgressiveImage";
 import { useStore } from "./Store";
 import { useFocusTrap } from "@/lib/useFocusTrap";
+import { useScrollLock } from "@/lib/useScrollLock";
 
 export default function CartDrawer() {
   const { cart, cartOpen, setCartOpen, setQty, remove, fmt, subtotal } = useStore();
@@ -13,12 +14,12 @@ export default function CartDrawer() {
   const drawerRef = useRef<HTMLElement>(null);
   useFocusTrap(drawerRef, cartOpen);
 
+  useScrollLock(cartOpen);
   useEffect(() => {
-    document.body.style.overflow = cartOpen ? "hidden" : "";
     const k = (e: KeyboardEvent) => e.key === "Escape" && setCartOpen(false);
     addEventListener("keydown", k);
     return () => removeEventListener("keydown", k);
-  }, [cartOpen, setCartOpen]);
+  }, [setCartOpen]);
 
   return (
     <>
@@ -36,7 +37,7 @@ export default function CartDrawer() {
             if (!p) return null;
             return (
               <div className="line" key={l.slug + l.size}>
-                <div className="th"><Image src={p.images[0]} alt="" fill sizes="64px" /></div>
+                <div className="th"><ProgressiveImage src={p.images[0]} alt="" fill sizes="64px" /></div>
                 <div>
                   <h4><Link href={`/boutique/${p.slug}`} onClick={close}>{p.name}</Link></h4>
                   <small>Taille : {l.size}</small>

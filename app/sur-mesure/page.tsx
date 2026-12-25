@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
+import ProgressiveImage from "@/components/ProgressiveImage";
 import { BRAND, SERVICES, WA_LINK } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Sur-mesure & services", description: `Services de l'atelier ${BRAND.name} à Brazzaville : confection sur-mesure, tenues de cérémonie et retouches.` };
@@ -30,7 +30,7 @@ export default function SurMesure() {
             {SERVICES.map(s => (
               <article key={s.slug} className="service-card" data-sd="">
                 <div className="sc-img">
-                  <Image src={s.images[0]} alt={s.name} fill sizes="(max-width:960px) 100vw, 380px" />
+                  <ProgressiveImage src={s.images[0]} alt={s.name} fill sizes="(max-width:960px) 100vw, 380px" />
                   <span className="sc-tag">{s.tag}</span>
                 </div>
                 <div className="sc-content">
@@ -49,7 +49,7 @@ export default function SurMesure() {
       <section className="manifesto">
         <div className="wrap man-grid">
           <figure className="photo-fig" data-sd="" style={{ aspectRatio: "4/5", maxHeight: 560, position: "relative" }}>
-            <Image src="/photos/louata/officiel/robe-perles-2.jpg" alt="Confection sur-mesure LOUATA" fill sizes="(max-width:960px) 100vw, 560px" />
+            <ProgressiveImage src="/photos/louata/officiel/robe-perles-2.jpg" alt="Confection sur-mesure LOUATA" fill sizes="(max-width:960px) 100vw, 560px" />
             <figcaption>Confection sur-mesure</figcaption>
           </figure>
           <div>

@@ -1,13 +1,14 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "./Store";
+import ProgressiveImage from "./ProgressiveImage";
 import { NAV } from "@/lib/nav";
 import { BRAND } from "@/lib/data";
 import { useFocusTrap } from "@/lib/useFocusTrap";
+import { useScrollLock } from "@/lib/useScrollLock";
 
 function Currency() {
   const { currency, setCurrency } = useStore();
@@ -33,8 +34,8 @@ export default function Header() {
   }, [count]);
   const isOn = (href: string) => path === href || path.startsWith(href + "/");
 
+  useScrollLock(menu);
   useEffect(() => {
-    document.body.style.overflow = menu ? "hidden" : "";
     const k = (e: KeyboardEvent) => e.key === "Escape" && setMenu(false);
     addEventListener("keydown", k);
     return () => removeEventListener("keydown", k);
@@ -45,7 +46,7 @@ export default function Header() {
       <header>
         <div className="wrap nav">
           <Link href="/" className="logo" aria-label={`${BRAND.name}, accueil`} onClick={() => setMenu(false)}>
-            <Image src="/brand/logo-louata-mot-clair.png" alt={`${BRAND.name} — ${BRAND.promise}`} width={908} height={272} priority className="logo-img" />
+            <ProgressiveImage src="/brand/logo-louata-mot-clair.png" alt={`${BRAND.name} — ${BRAND.promise}`} width={154} height={46} eager className="logo-img" />
           </Link>
           <nav className="links" aria-label="Navigation principale">
             {NAV.map(([href, label]) => (

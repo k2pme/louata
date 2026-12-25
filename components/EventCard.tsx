@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import type { NkEvent } from "@/lib/data";
+import ProgressiveImage from "./ProgressiveImage";
 
 /** Carte événement : la vidéo de couverture joue quand elle est visible. */
 export default function EventCard({ e }: { e: NkEvent }) {
@@ -20,7 +20,7 @@ export default function EventCard({ e }: { e: NkEvent }) {
     <Link href={`/evenements/${e.slug}`} className="ev" data-sd="">
       {e.cover.type === "video"
         ? <video ref={v} src={e.cover.src} poster={e.cover.poster} muted loop playsInline preload="metadata" aria-hidden="true" />
-        : <Image src={e.cover.src} alt="" fill sizes="(max-width:960px) 100vw, 50vw" />}
+        : <ProgressiveImage src={e.cover.src} alt="" fill sizes="(max-width:960px) 100vw, 50vw" />}
       <div className="ev-body">
         <span className="ev-date">{e.date}</span>
         <h3>{e.name}</h3>

@@ -6,6 +6,7 @@ import { COLLECTIONS, PRODUCTS, type Product } from "@/lib/data";
 import ProductCard from "./ProductCard";
 import { useStore } from "./Store";
 import { useFocusTrap } from "@/lib/useFocusTrap";
+import { useScrollLock } from "@/lib/useScrollLock";
 
 /* ---------- Critères ---------- */
 const CATS: [string, string][] = [["vetement", "Vêtements"], ["accessoire", "Accessoires"]];
@@ -99,12 +100,12 @@ export default function ShopGrid() {
   };
   const toggle = (k: "cat" | "c" | "size" | "prix", v: string) => push({ [k]: f[k].includes(v) ? f[k].filter(x => x !== v) : [...f[k], v] });
 
+  useScrollLock(open);
   useEffect(() => {
     if (!open) return;
-    document.body.style.overflow = "hidden";
     const k = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     addEventListener("keydown", k);
-    return () => { document.body.style.overflow = ""; removeEventListener("keydown", k); };
+    return () => removeEventListener("keydown", k);
   }, [open]);
 
   // Recherche : on attend la fin de la frappe avant de mettre l'URL à jour

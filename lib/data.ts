@@ -150,6 +150,13 @@ export const HERO_SLIDES: [string, string][] = [
   [O + "ensemble-rose-1.jpg", "Ensemble deux pièces"],
   [O + "homme-rayures-2.jpg", "Chemise homme rayée"],
 ];
+// Visuels dédiés à la photo secondaire du collage : volontairement distincts des slides principaux.
+export const HERO_SIDE_SLIDES: [string, string][] = [
+  [O + "look-dore.jpg", "Look doré — Sur-mesure"],
+  [O + "robe-noire-2.jpg", "Robe noire — Collection femme"],
+  [O + "defile-2.jpg", "Défilé Louata — Cérémonie"],
+  [O + "accessoire-jiwe-2.jpg", "Parure ORIGINE — Accessoires"],
+];
 export const FEATURED = ["robe-signature", "ensemble-tailleur", "robe-pagne-moderne", "chemise-homme", "ensemble-deux-pieces", "accessoire-tissu"];
 export const CONJ: [string, string][] = [
   ["Je", "rayonne"],

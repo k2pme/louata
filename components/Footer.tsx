@@ -1,18 +1,18 @@
-import Image from "next/image";
 import Link from "next/link";
 import { NAV } from "@/lib/nav";
 import { BRAND, WA_LINK } from "@/lib/data";
+import ProgressiveImage from "./ProgressiveImage";
 
 export default function Footer() {
   return (
     <footer>
       <div className="foot-giant" data-sd="end" aria-hidden="true">
-        <Image src="/brand/logo-louata-mot-clair.png" alt="" width={908} height={272} />
+        <ProgressiveImage src="/brand/logo-louata-mot-clair.png" alt="" width={908} height={272} sizes="(max-width:1220px) 92vw, 1120px" />
       </div>
       <div className="wrap">
         <div className="foot">
           <div>
-            <div className="logo"><Image src="/brand/logo-louata-clair.png" alt={`${BRAND.name} — ${BRAND.promise}`} width={916} height={344} /></div>
+            <div className="logo"><ProgressiveImage src="/brand/logo-louata-clair.png" alt={`${BRAND.name} — ${BRAND.promise}`} width={194} height={58} /></div>
             <p style={{ maxWidth: "28rem" }}>{BRAND.slogan} {BRAND.city}, {BRAND.country}.</p>
             <p style={{ marginTop: ".6rem", color: "var(--cream)" }}>{BRAND.address}</p>
           </div>

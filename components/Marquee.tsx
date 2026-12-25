@@ -1,6 +1,6 @@
 import { Fragment } from "react";
-import Image from "next/image";
 import { BRAND, CONJ } from "@/lib/data";
+import ProgressiveImage from "./ProgressiveImage";
 
 const WORDS = [BRAND.promise, ...CONJ.map(c => c.join(" ")), "Made in Congo", "Brazzaville"];
 
@@ -12,7 +12,7 @@ export default function Marquee() {
           <Fragment key={i}>
             <span>{w}</span>
             <span className="m-logo">
-              <Image src="/brand/logo-louata-mot-terracotta.png" alt="" width={908} height={272} />
+              <ProgressiveImage src="/brand/logo-louata-mot-terracotta.png" alt="" width={77} height={23} />
             </span>
           </Fragment>
         ))}

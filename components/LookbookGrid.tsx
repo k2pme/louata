@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { useCallback, useMemo, useState } from "react";
 import { LOOKBOOK } from "@/lib/data";
 import Lightbox, { type LbItem } from "./Lightbox";
+import ProgressiveImage from "./ProgressiveImage";
 
 const GROUPS = ["Tout", ...new Set(LOOKBOOK.map(g => g.g))];
 
@@ -31,7 +31,7 @@ export default function LookbookGrid({ limit }: { limit?: number }) {
       <div className="masonry">
         {list.map((x, i) => (
           <button key={x.src} data-sd="" onClick={() => setOpen(i)} aria-label={`Agrandir : ${x.g}`}>
-            <Image src={x.src} width={x.w} height={x.h} alt={x.g} sizes="(max-width:560px) 50vw, 300px" />
+            <ProgressiveImage src={x.src} width={x.w} height={x.h} alt={x.g} sizes="(max-width:560px) 50vw, 300px" />
             <span>{x.g}</span>
           </button>
         ))}

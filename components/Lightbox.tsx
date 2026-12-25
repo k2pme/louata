@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useFocusTrap } from "@/lib/useFocusTrap";
+import { useScrollLock } from "@/lib/useScrollLock";
 
 export type LbItem = { type: "img" | "video"; src: string; poster?: string; caption: string };
 
@@ -16,16 +17,16 @@ export default function Lightbox({ items, index, onClose }: { items: LbItem[]; i
   if (index !== prevIndex) { setPrevIndex(index); if (index !== null) setI(index); }
   const go = (d: number) => setI(x => (x + d + items.length) % items.length);
 
+  useScrollLock(open);
   useEffect(() => {
     if (!open) return;
-    document.body.style.overflow = "hidden";
     const k = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       if (e.key === "ArrowRight") setI(x => (x + 1) % items.length);
       if (e.key === "ArrowLeft") setI(x => (x - 1 + items.length) % items.length);
     };
     addEventListener("keydown", k);
-    return () => { removeEventListener("keydown", k); document.body.style.overflow = ""; };
+    return () => removeEventListener("keydown", k);
   }, [open, items.length, onClose]);
 
   const it = items[i];

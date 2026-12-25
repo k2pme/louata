@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import EventGallery from "@/components/EventGallery";
+import ProgressiveImage from "@/components/ProgressiveImage";
 import { BRAND, EVENTS, eventBySlug } from "@/lib/data";
 
 export function generateStaticParams() {
@@ -23,7 +23,7 @@ export default async function EvenementPage({ params }: PageProps<"/evenements/[
     <>
       <header className="evd-hero">
         {e.cover.type === "img"
-          ? <Image src={e.cover.src} alt="" fill priority sizes="100vw" style={{ objectFit: "cover" }} />
+          ? <ProgressiveImage src={e.cover.src} alt="" fill preload loading="eager" fetchPriority="high" sizes="100vw" style={{ objectFit: "cover" }} />
           : <video src={e.cover.src} poster={e.cover.poster} muted loop playsInline autoPlay preload="metadata" aria-hidden="true" />}
         <div className="wrap">
           <nav className="crumbs" aria-label="Fil d'Ariane">
