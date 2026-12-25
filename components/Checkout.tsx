@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SHIPPING, WA_LINK, productBySlug, type Zone } from "@/lib/data";
 import NkIcon from "./NkIcon";
 import { useStore } from "./Store";
@@ -14,7 +14,13 @@ export default function Checkout() {
   const { cart, fmt, subtotal, clear } = useStore();
   const [f, setF] = useState({ name: "", phone: "", zone: "bzv" as Zone, address: "", pay: "momo" as Pay });
   const [err, setErr] = useState(false);
+  const [sending, setSending] = useState(false);
   const [done, setDone] = useState<{ ref: string; first: string; pay: Pay; msg: string } | null>(null);
+  const nameRef = useRef<HTMLInputElement>(null), phoneRef = useRef<HTMLInputElement>(null), addressRef = useRef<HTMLInputElement>(null);
+  const doneTitleRef = useRef<HTMLHeadingElement>(null), timer = useRef<number | null>(null);
+
+  useEffect(() => () => { if (timer.current) window.clearTimeout(timer.current); }, []);
+  useEffect(() => { if (done) doneTitleRef.current?.focus({ preventScroll: true }); }, [done]);
 
   const ship = SHIPPING[f.zone].fee, total = subtotal + ship;
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setF(x => ({ ...x, [k]: e.target.value }));
@@ -23,7 +29,7 @@ export default function Checkout() {
     <div className="co-grid"><div className="ok">
       <NkIcon size={44} />
       <p className="eyebrow">Commande {done.ref}</p>
-      <h3>Merci, {done.first} !</h3>
+      <h3 ref={doneTitleRef} tabIndex={-1}>Merci, {done.first} !</h3>
       <p style={{ maxWidth: "30rem", color: "var(--ink-2)" }}>
         {done.pay === "cod" ? "Nous vous confirmons la livraison/le retrait par WhatsApp." : "Envoyez le récapitulatif sur WhatsApp pour confirmer le paiement Mobile Money."}
       </p>
@@ -44,13 +50,21 @@ export default function Checkout() {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!f.name.trim() || f.phone.replace(/\D/g, "").length < 8 || !f.address.trim()) { setErr(true); return; }
+    if (sending) return;
+    if (!f.name.trim()) { setErr(true); nameRef.current?.focus(); return; }
+    if (f.phone.replace(/\D/g, "").length < 8) { setErr(true); phoneRef.current?.focus(); return; }
+    if (!f.address.trim()) { setErr(true); addressRef.current?.focus(); return; }
+    setErr(false);
+    setSending(true);
     const ref = "LO-" + Date.now().toString(36).toUpperCase().slice(-6);
     const msg = `Bonjour LOUATA, commande ${ref}\n` + cart.map(l => `- ${l.qty} × ${productBySlug(l.slug)?.name} (${l.size})`).join("\n")
       + `\nLivraison : ${SHIPPING[f.zone].label}, ${f.address}\nPaiement : ${PAY_LABEL[f.pay]}\nTotal : ${fmt(total)}\nNom : ${f.name}\nTéléphone : ${f.phone}`;
-    setDone({ ref, first: f.name.trim().split(" ")[0], pay: f.pay, msg });
-    clear();
-    scrollTo({ top: 0 });
+    timer.current = window.setTimeout(() => {
+      setDone({ ref, first: f.name.trim().split(" ")[0], pay: f.pay, msg });
+      clear();
+      setSending(false);
+      window.scrollTo({ top: 0 });
+    }, 650);
   };
 
   const opt = (v: Pay, sub: string) => (
@@ -59,18 +73,18 @@ export default function Checkout() {
 
   return (
     <div className="co-grid">
-      <form className="form" onSubmit={submit} noValidate>
+      <form className="form" onSubmit={submit} noValidate aria-busy={sending}>
         <h3>Vos informations</h3>
         <div className="two">
-          <div><label className="label" htmlFor="f-name">Nom complet</label><input id="f-name" autoComplete="name" value={f.name} onChange={set("name")} required /></div>
-          <div><label className="label" htmlFor="f-phone">Téléphone / WhatsApp</label><input id="f-phone" type="tel" autoComplete="tel" placeholder="+242 06 …" value={f.phone} onChange={set("phone")} required /></div>
+          <div><label className="label" htmlFor="f-name">Nom complet</label><input ref={nameRef} id="f-name" autoComplete="name" value={f.name} onChange={set("name")} required /></div>
+          <div><label className="label" htmlFor="f-phone">Téléphone / WhatsApp</label><input ref={phoneRef} id="f-phone" type="tel" autoComplete="tel" placeholder="+242 06 …" value={f.phone} onChange={set("phone")} required /></div>
         </div>
         <div className="two">
           <div><label className="label" htmlFor="f-zone">Livraison / retrait</label>
             <select id="f-zone" value={f.zone} onChange={set("zone")}>
               {(Object.keys(SHIPPING) as Zone[]).map(k => <option key={k} value={k}>{SHIPPING[k].label} — {fmt(SHIPPING[k].fee)}</option>)}
             </select></div>
-          <div><label className="label" htmlFor="f-address">Adresse / quartier</label><input id="f-address" autoComplete="street-address" value={f.address} onChange={set("address")} required /></div>
+          <div><label className="label" htmlFor="f-address">Adresse / quartier</label><input ref={addressRef} id="f-address" autoComplete="street-address" value={f.address} onChange={set("address")} required /></div>
         </div>
         <div><p className="label" style={{ marginBottom: ".5rem" }}>Paiement</p>
           <div className="pay">
@@ -80,7 +94,7 @@ export default function Checkout() {
           </div>
         </div>
         {err && <p className="err" role="alert">Merci de remplir le nom, le téléphone et l&apos;adresse.</p>}
-        <button className="btn btn-dark full" type="submit">Valider la commande — {fmt(total)}</button>
+        <button className="btn btn-dark full" type="submit" disabled={sending}>{sending ? "Validation en cours…" : `Valider la commande — ${fmt(total)}`}</button>
         <p style={{ fontSize: ".75rem", color: "var(--muted)" }}>Maquette : aucune commande ni aucun paiement réel n&apos;est effectué.</p>
       </form>
       <aside className="recap">

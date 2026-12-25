@@ -42,8 +42,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     try {
       const c = localStorage.getItem("louata_cart");
       const cur = localStorage.getItem("louata_cur");
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      if (c) setCart(JSON.parse(c));
+      if (c) {
+        const raw = JSON.parse(c) as CartLine[];
+        // Les services ne sont plus vendus en boutique : on retire les anciennes lignes du panier.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setCart(raw.filter(l => l && PRODUCTS.some(p => p.slug === l.slug)));
+      }
       if (cur === "CAD" || cur === "XAF") setCur(cur);
     } catch {}
     loaded.current = true;

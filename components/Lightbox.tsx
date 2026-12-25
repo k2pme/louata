@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useFocusTrap } from "@/lib/useFocusTrap";
 
 export type LbItem = { type: "img" | "video"; src: string; poster?: string; caption: string };
 
@@ -9,8 +10,10 @@ export default function Lightbox({ items, index, onClose }: { items: LbItem[]; i
   const [i, setI] = useState(index ?? 0);
   const [prevIndex, setPrevIndex] = useState(index);
   const tx = useRef(0);
-  if (index !== prevIndex) { setPrevIndex(index); if (index !== null) setI(index); }
+  const boxRef = useRef<HTMLDivElement>(null);
   const open = index !== null && items.length > 0;
+  useFocusTrap(boxRef, open);
+  if (index !== prevIndex) { setPrevIndex(index); if (index !== null) setI(index); }
   const go = (d: number) => setI(x => (x + d + items.length) % items.length);
 
   useEffect(() => {
@@ -27,7 +30,7 @@ export default function Lightbox({ items, index, onClose }: { items: LbItem[]; i
 
   const it = items[i];
   return (
-    <div className={`lightbox${open ? " on" : ""}`} role="dialog" aria-modal="true" aria-label="Média en grand" aria-hidden={!open}
+    <div ref={boxRef} tabIndex={-1} className={`lightbox${open ? " on" : ""}`} role="dialog" aria-modal="true" aria-label="Média en grand" aria-hidden={!open}
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}
       onTouchStart={e => { tx.current = e.touches[0].clientX; }}
       onTouchEnd={e => { const d = e.changedTouches[0].clientX - tx.current; if (Math.abs(d) > 50) go(d < 0 ? 1 : -1); }}>

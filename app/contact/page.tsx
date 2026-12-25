@@ -23,6 +23,12 @@ export default function Contact() {
             <a className="btn btn-line" style={{ marginTop: "1rem" }} href={BRAND.instagram} target="_blank" rel="noopener">Voir Instagram</a>
           </div>
           <div className="pillar rise" data-sd="">
+            <p className="eyebrow">Facebook</p>
+            <h3 style={{ marginTop: ".5rem" }}>Louata</h3>
+            <p style={{ marginTop: ".5rem", color: "var(--muted)" }}>Retrouvez aussi les publications et actualités sur notre page Facebook.</p>
+            <a className="btn btn-line" style={{ marginTop: "1rem" }} href={BRAND.facebook} target="_blank" rel="noopener">Voir Facebook</a>
+          </div>
+          <div className="pillar rise" data-sd="">
             <p className="eyebrow">Atelier & retrait</p>
             <h3 style={{ marginTop: ".5rem" }}>Brazzaville</h3>
             <p style={{ marginTop: ".5rem", color: "var(--muted)" }}>{BRAND.address}<br />{BRAND.atelier}</p>

@@ -2,13 +2,16 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { productBySlug } from "@/lib/data";
 import { useStore } from "./Store";
+import { useFocusTrap } from "@/lib/useFocusTrap";
 
 export default function CartDrawer() {
   const { cart, cartOpen, setCartOpen, setQty, remove, fmt, subtotal } = useStore();
   const close = () => setCartOpen(false);
+  const drawerRef = useRef<HTMLElement>(null);
+  useFocusTrap(drawerRef, cartOpen);
 
   useEffect(() => {
     document.body.style.overflow = cartOpen ? "hidden" : "";
@@ -20,7 +23,7 @@ export default function CartDrawer() {
   return (
     <>
       <div className={`overlay${cartOpen ? " on" : ""}`} onClick={close} />
-      <aside className={`drawer${cartOpen ? " on" : ""}`} aria-label="Panier" aria-hidden={!cartOpen}>
+      <aside ref={drawerRef} tabIndex={-1} className={`drawer${cartOpen ? " on" : ""}`} aria-label="Panier" aria-hidden={!cartOpen}>
         <div className="d-head"><h3>Votre panier</h3><button className="x" onClick={close} aria-label="Fermer">×</button></div>
         <div className="d-body" data-lenis-prevent>
           {!cart.length ? (

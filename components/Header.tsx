@@ -1,12 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import NkIcon from "./NkIcon";
 import { useStore } from "./Store";
 import { NAV } from "@/lib/nav";
 import { BRAND } from "@/lib/data";
+import { useFocusTrap } from "@/lib/useFocusTrap";
 
 function Currency() {
   const { currency, setCurrency } = useStore();
@@ -22,10 +23,12 @@ export default function Header() {
   const path = usePathname();
   const { count, setCartOpen } = useStore();
   const [menu, setMenu] = useState(false);
+  const menuRef = useRef<HTMLElement>(null);
   const badge = useRef<HTMLSpanElement>(null), prev = useRef(count);
+  useFocusTrap(menuRef, menu);
   useEffect(() => {
     if (count > prev.current && badge.current && !matchMedia("(prefers-reduced-motion: reduce)").matches)
-      badge.current.animate([{ transform: "scale(1)" }, { transform: "scale(1.6)", background: "#D9A93A" }, { transform: "scale(1)" }], { duration: 480, easing: "cubic-bezier(.3,1.6,.5,1)" });
+      badge.current.animate([{ transform: "scale(1)" }, { transform: "scale(1.6)", background: "#c47a52" }, { transform: "scale(1)" }], { duration: 480, easing: "cubic-bezier(.3,1.6,.5,1)" });
     prev.current = count;
   }, [count]);
   const isOn = (href: string) => path === href || path.startsWith(href + "/");
@@ -42,7 +45,7 @@ export default function Header() {
       <header>
         <div className="wrap nav">
           <Link href="/" className="logo" aria-label={`${BRAND.name}, accueil`} onClick={() => setMenu(false)}>
-            <NkIcon size={15} />{BRAND.name}
+            <Image src="/brand/logo-louata-mot-clair.png" alt={`${BRAND.name} — ${BRAND.promise}`} width={908} height={272} priority className="logo-img" />
           </Link>
           <nav className="links" aria-label="Navigation principale">
             {NAV.map(([href, label]) => (
@@ -61,7 +64,7 @@ export default function Header() {
           </div>
         </div>
       </header>
-      <nav id="mmenu" data-lenis-prevent className={`mmenu${menu ? " on" : ""}`} aria-label="Menu mobile" aria-hidden={!menu}>
+      <nav id="mmenu" ref={menuRef} data-lenis-prevent className={`mmenu${menu ? " on" : ""}`} aria-label="Menu mobile" aria-hidden={!menu}>
         <Link href="/" className={path === "/" ? "on" : undefined} onClick={() => setMenu(false)} tabIndex={menu ? 0 : -1}>Accueil</Link>
         {NAV.map(([href, label]) => (
           <Link key={href} href={href} className={isOn(href) ? "on" : undefined} onClick={() => setMenu(false)} tabIndex={menu ? 0 : -1}>{label}</Link>

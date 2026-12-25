@@ -77,7 +77,7 @@ export default function ProductView({ p }: { p: Product }) {
           <details><summary>Livraison et paiement</summary><p>Retrait à l&apos;atelier (Poto-Poto / Marché Total Bacongo) ou livraison à Brazzaville. Paiement Mobile Money ou à la réception. Autres villes sur demande.</p></details>
           <details><summary>Entretien</summary><p>Lavage doux recommandé. Repassage à température adaptée au tissu. Pour les pièces délicates, confiez-les à un pressing.</p></details>
         </div>
-        <p className="pd-note">Photo provisoire (maquette). Prix indicatif.</p>
+        <p className="pd-note">Visuel officiel LOUATA. Prix indicatif (maquette).</p>
       </div>
       <Lightbox items={p.images.map(src => ({ type: "img" as const, src, caption: p.name }))} index={zoom} onClose={close} />
     </div>

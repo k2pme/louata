@@ -14,17 +14,19 @@ export default function ProductCard({ p, i = 0, priority = false }: { p: Product
   const { fmt } = useStore();
   const n = p.images.length;
   const [k, setK] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (n < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (n < 2 || paused || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let t: ReturnType<typeof setInterval>;
     const start = setTimeout(() => { t = setInterval(() => setK(x => (x + 1) % n), 3400); }, (i % 4) * 850);
     return () => { clearTimeout(start); clearInterval(t); };
-  }, [n, i]);
+  }, [n, i, paused]);
 
   const tagNew = p.tag === "Nouveau" || p.tag === "Disponible";
   return (
-    <Link href={`/boutique/${p.slug}`} className="card" data-sd="" style={{ "--off": OFF[i % 4], "--rot": ROT[i % 4] } as React.CSSProperties}>
+    <Link href={`/boutique/${p.slug}`} className="card" data-sd="" style={{ "--off": OFF[i % 4], "--rot": ROT[i % 4] } as React.CSSProperties}
+      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
       <div className="visual">
         {p.images.map((src, j) => (
           <Image key={src} src={src} alt={j ? "" : p.name} fill sizes="(max-width:960px) 50vw, 300px" priority={priority && j === 0}

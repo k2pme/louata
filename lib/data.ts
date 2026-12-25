@@ -17,6 +17,16 @@ export type Product = {
   details: string[];
 };
 
+export type Service = {
+  slug: string;
+  name: string;
+  tag: string;
+  price: number; // FCFA — à partir de
+  images: string[];
+  desc: string;
+  details: string[];
+};
+
 export type Collection = { slug: string; name: string; desc: string };
 
 export type NkEvent = {
@@ -40,26 +50,28 @@ export const BRAND = {
   name: "LOUATA",
   legal: "LOUATA",
   tagline: "La lumière qui se porte.",
+  promise: "L'excellence par des mains africaines.",
   slogan: "Mode africaine moderne, 100% Made in Congo.",
   city: "Brazzaville",
   country: "Congo",
   phone: "+242 06 718 35 35",
-  instagram: "https://www.instagram.com/louata_habille/",
-  instagramHandle: "@louata_habille",
+  instagram: "https://www.instagram.com/louata_la_boutique/",
+  instagramHandle: "@louata_la_boutique",
+  facebook: "https://www.facebook.com/louatahabille",
   address: "Marché Total Bacongo, Brazzaville",
   atelier: "Atelier Poto-Poto (rue Bakoukouyas / av. Marien Ngouabi), Brazzaville",
   founder: "Edouarda Diayoka",
   founded: "2019",
 };
 
-const PH = "/photos/louata/";
+const O = "/photos/louata/officiel/";
+const EV = O;
 const img = (src: string): Media => ({ type: "img", src });
 
 export const COLLECTIONS: Collection[] = [
   { slug: "signature", name: "Signature Louata", desc: "Les pièces phares : l'alliance de la tradition africaine et de la modernité." },
   { slug: "femme", name: "Femme", desc: "Robes, ensembles et tenues élégantes pour le quotidien et les occasions." },
   { slug: "homme", name: "Homme", desc: "Des coupes modernes, affirmées et confortables." },
-  { slug: "sur-mesure", name: "Sur-mesure", desc: "Une tenue pensée pour vous, de la prise de mesures à la livraison." },
   { slug: "accessoires", name: "Accessoires", desc: "La touche finale qui signe votre tenue." },
 ];
 
@@ -67,31 +79,78 @@ const D_STD = ["Confection soignée, Made in Congo", "Disponible à Brazzaville 
 const D_MESURE = ["Pièce réalisée sur mesure", "Prise de mesures à l'atelier ou sur rendez-vous", "Délai et devis confirmés par WhatsApp"];
 
 export const PRODUCTS: Product[] = [
-  { slug: "robe-signature", name: "Robe Signature", coll: "signature", cat: "vetement", images: [PH + "robe.jpg", PH + "fondatrice.jpg"], price: 35000, tag: "Signature", sizes: ["S", "M", "L", "XL", "Sur mesure"], desc: "Robe élégante qui marie coupe moderne et touche africaine, pensée pour le bureau comme pour les occasions.", details: D_STD },
-  { slug: "ensemble-tailleur", name: "Ensemble tailleur", coll: "signature", cat: "vetement", images: [PH + "ensemble.jpg", PH + "fondatrice.jpg"], price: 55000, tag: "Populaire", sizes: ["S", "M", "L", "XL", "Sur mesure"], desc: "Tailleur structuré, confortable et raffiné. L'élégance professionnelle sans sacrifier l'identité.", details: D_STD },
-  { slug: "robe-pagne-moderne", name: "Robe pagne moderne", coll: "femme", cat: "vetement", images: [PH + "pret-a-porter.jpg", PH + "hero.jpg"], price: 30000, sizes: ["S", "M", "L", "XL", "Sur mesure"], desc: "Le pagne réinventé dans une coupe actuelle, facile à porter au quotidien.", details: D_STD },
-  { slug: "jupe-taille-haute", name: "Jupe taille haute", coll: "femme", cat: "vetement", images: [PH + "robe.jpg"], price: 20000, sizes: ["S", "M", "L", "XL", "Sur mesure"], desc: "Jupe taille haute, silhouette flatteuse, finition soignée.", details: D_STD },
-  { slug: "ensemble-deux-pieces", name: "Ensemble deux pièces", coll: "femme", cat: "vetement", images: [PH + "ensemble.jpg"], price: 45000, sizes: ["S", "M", "L", "XL", "Sur mesure"], desc: "Haut et bas assortis, à porter ensemble ou séparément.", details: D_STD },
-  { slug: "chemise-homme", name: "Chemise homme", coll: "homme", cat: "vetement", images: [PH + "homme.jpg"], price: 25000, sizes: ["M", "L", "XL", "XXL", "Sur mesure"], desc: "Chemise à la coupe moderne, détail africain discret. Confort et caractère.", details: D_STD },
-  { slug: "ensemble-homme", name: "Ensemble homme", coll: "homme", cat: "vetement", images: [PH + "homme.jpg", PH + "atelier.jpg"], price: 50000, sizes: ["M", "L", "XL", "XXL", "Sur mesure"], desc: "Ensemble coordonné pour un style affirmé, du quotidien aux grandes occasions.", details: D_STD },
-  { slug: "tenue-sur-mesure", name: "Tenue sur-mesure", coll: "sur-mesure", cat: "vetement", images: [PH + "sur-mesure.jpg", PH + "atelier.jpg"], price: 40000, tag: "Sur commande", sizes: ["Sur mesure"], desc: "Votre tenue, vos mesures, votre tissu. On conçoit la pièce qui vous ressemble.", details: D_MESURE },
-  { slug: "tenue-ceremonie", name: "Tenue de cérémonie", coll: "sur-mesure", cat: "vetement", images: [PH + "hero.jpg", PH + "fondatrice.jpg"], price: 75000, tag: "Sur commande", sizes: ["Sur mesure"], desc: "Mariage, sortie officielle, événement : une tenue unique qui marque les esprits.", details: D_MESURE },
-  { slug: "retouche-ajustement", name: "Retouche & ajustement", coll: "sur-mesure", cat: "vetement", images: [PH + "retouches.jpg"], price: 5000, tag: "Service", sizes: ["Sur mesure"], desc: "Ajustement, reprise ou retouche sur vos tenues Louata (et autres selon demande).", details: ["Diagnostic à l'atelier", "Délai selon la retouche", "Tarif confirmé après évaluation"] },
-  { slug: "accessoire-tissu", name: "Accessoire en tissu", coll: "accessoires", cat: "accessoire", images: [PH + "accessoire.jpg"], price: 8000, sizes: ["Unique"], desc: "Accessoire assorti (foulard/turban/pochette) pour signer la tenue.", details: D_STD },
-  { slug: "coffret-cadeau", name: "Coffret cadeau", coll: "accessoires", cat: "accessoire", images: [PH + "accessoire.jpg", PH + "pret-a-porter.jpg"], price: 15000, sizes: ["Unique"], desc: "Un assortiment d'accessoires, prêt à offrir.", details: D_STD },
+  { slug: "robe-signature", name: "Robe Perles", coll: "signature", cat: "vetement", images: [O + "robe-perles-1.jpg", O + "robe-perles-2.jpg"], price: 35000, tag: "Signature", sizes: ["S", "M", "L", "XL"], desc: "Robe longue à la coupe élégante et au motif perlé, pensée pour le bureau comme pour les grandes occasions.", details: D_STD },
+  { slug: "ensemble-tailleur", name: "Ensemble corporate en adiré", coll: "signature", cat: "vetement", images: [O + "ensemble-corporate-1.jpg", O + "ensemble-corporate-2.jpg", O + "ensemble-corporate-3.jpg", O + "ensemble-corporate-4.jpg"], price: 55000, tag: "Populaire", sizes: ["S", "M", "L", "XL"], desc: "Ensemble structuré en adiré, confortable et raffiné. L'élégance professionnelle sans sacrifier l'identité.", details: D_STD },
+  { slug: "robe-pagne-moderne", name: "Robe fleurie", coll: "femme", cat: "vetement", images: [O + "robe-fleurie-1.jpg", O + "robe-fleurie-2.jpg", O + "robe-fleurie-3.jpg"], price: 30000, sizes: ["S", "M", "L", "XL"], desc: "Robe fleurie à la coupe actuelle, fluide et lumineuse, facile à porter au quotidien comme en cérémonie.", details: D_STD },
+  { slug: "jupe-taille-haute", name: "Robe noire élégante", coll: "femme", cat: "vetement", images: [O + "robe-noire-1.jpg", O + "robe-noire-2.jpg"], price: 20000, sizes: ["S", "M", "L", "XL"], desc: "Silhouette intemporelle et finition soignée : la pièce noire qui traverse les saisons.", details: D_STD },
+  { slug: "ensemble-deux-pieces", name: "Ensemble deux pièces rose", coll: "femme", cat: "vetement", images: [O + "ensemble-rose-1.jpg", O + "ensemble-rose-2.jpg"], price: 45000, sizes: ["S", "M", "L", "XL"], desc: "Haut et bas assortis dans un rose éclatant, à porter ensemble ou séparément.", details: D_STD },
+  { slug: "chemise-homme", name: "Chemise homme rayée", coll: "homme", cat: "vetement", images: [O + "homme-rayures-1.jpg", O + "homme-rayures-2.jpg"], price: 25000, sizes: ["M", "L", "XL", "XXL"], desc: "Chemise à la coupe moderne, motif rayé affirmé. Confort et caractère pour le bureau comme pour la ville.", details: D_STD },
+  { slug: "ensemble-homme", name: "Ensemble homme", coll: "homme", cat: "vetement", images: [O + "homme-blanc-1.jpg", O + "homme-blanc-2.jpg", O + "homme-noir.jpg"], price: 50000, sizes: ["M", "L", "XL", "XXL"], desc: "Ensemble coordonné pour un style affirmé, du quotidien aux grandes occasions.", details: D_STD },
+  { slug: "accessoire-tissu", name: "Parure & accessoires", coll: "accessoires", cat: "accessoire", images: [O + "accessoire-jiwe-1.jpg", O + "accessoire-jiwe-3.jpg", O + "accessoire-sacs.jpg"], price: 8000, sizes: ["Unique"], desc: "Parures, pochettes et sacs en tissu pour signer votre tenue.", details: D_STD },
+  { slug: "coffret-cadeau", name: "Coffret cadeau", coll: "accessoires", cat: "accessoire", images: [O + "accessoire-sacs.jpg", O + "accessoire-jiwe-2.jpg"], price: 15000, sizes: ["Unique"], desc: "Un assortiment d'accessoires et de sacs en tissu, prêt à offrir.", details: D_STD },
 ];
 
-export const EVENTS: NkEvent[] = [];
+// Les services de l'atelier : ils ne sont pas vendus dans la boutique,
+// mais sur rendez-vous / devis via la page Sur-mesure et WhatsApp.
+export const SERVICES: Service[] = [
+  { slug: "tenue-sur-mesure", name: "Tenue sur-mesure", tag: "Sur devis", price: 40000, images: [O + "look-dore.jpg", O + "robe-perles-2.jpg"], desc: "Votre tenue, vos mesures, votre tissu. On conçoit la pièce qui vous ressemble.", details: D_MESURE },
+  { slug: "tenue-ceremonie", name: "Tenue de cérémonie", tag: "Sur devis", price: 75000, images: [O + "defile-1.jpg", O + "defile-2.jpg", O + "robe-fleurie-1.jpg"], desc: "Mariage, sortie officielle, événement : une tenue unique qui marque les esprits.", details: D_MESURE },
+  { slug: "retouche-ajustement", name: "Retouche & ajustement", tag: "Service atelier", price: 5000, images: [O + "evenement-10.jpg", O + "evenement-09.jpg"], desc: "Ajustement, reprise ou retouche sur vos tenues Louata (et autres selon demande).", details: ["Diagnostic à l'atelier", "Délai selon la retouche", "Tarif confirmé après évaluation"] },
+];
+
+export const EVENTS: NkEvent[] = [
+  {
+    slug: "brunch-louata-2026",
+    name: "Brunch Louata — Atelier créatif",
+    date: "28 novembre 2026",
+    place: "Brazzaville",
+    desc: "Perlage, peinture et mode : une journée créative pour se rencontrer, créer et célébrer l'esprit Louata.",
+    long: "Première édition de l'Expérience Louata : un brunch-atelier autour du perlage et de la peinture, ouvert à toutes et à tous. Au programme : créativité, partage, belles découvertes et offres Black Friday. Une parenthèse pour prendre soin de soi, nourrir son âme et repartir avec une création personnelle.",
+    cover: img(EV + "evenement-06.jpg"),
+    media: [
+      img(EV + "flyer-brunch.jpg"),
+      img(EV + "evenement-02.jpg"),
+      img(EV + "evenement-04.jpg"),
+      img(EV + "evenement-05.jpg"),
+      img(EV + "evenement-06.jpg"),
+      img(EV + "evenement-07.jpg"),
+      img(EV + "evenement-08.jpg"),
+      img(EV + "evenement-09.jpg"),
+      img(EV + "evenement-10.jpg"),
+      img(EV + "evenement-11.jpg"),
+      img(EV + "evenement-17.jpg"),
+      img(EV + "evenement-18.jpg"),
+      img(EV + "look-dore.jpg"),
+    ],
+    products: ["robe-pagne-moderne", "ensemble-tailleur", "accessoire-tissu"],
+  },
+  {
+    slug: "alignement-interieur",
+    name: "La Maison Louata — Alignement Intérieur",
+    date: "2026",
+    place: "Brazzaville",
+    desc: "Première édition : un moment unique pour se reconnecter à soi, révéler son énergie et exprimer pleinement son identité.",
+    long: "Votre âme définit votre style. Et si le vrai style commençait de l'intérieur ? La Maison Louata présente la première édition d'Alignement Intérieur, une expérience signée LOUATA pour se reconnecter à soi, révéler son énergie et exprimer pleinement son identité. Parce que lorsque l'âme est alignée, tout devient plus vrai, plus beau, plus puissant.",
+    cover: img(EV + "flyer-alignement.jpg"),
+    media: [
+      img(EV + "flyer-alignement.jpg"),
+      img(O + "robe-fleurie-1.jpg"),
+      img(O + "robe-noire-1.jpg"),
+      img(O + "ensemble-corporate-1.jpg"),
+    ],
+    products: ["robe-signature", "robe-pagne-moderne"],
+  },
+];
 
 export const HERO_CLIPS: [string, string][] = [];
 export const HERO_SLIDES: [string, string][] = [
-  [PH + "fondatrice.jpg", "Edouarda Diayoka — fondatrice"],
-  [PH + "hero.jpg", "Signature Louata"],
-  [PH + "ensemble.jpg", "Tradition & modernité"],
-  [PH + "pret-a-porter.jpg", "Prêt-à-porter"],
-  [PH + "atelier.jpg", "L'atelier"],
+  [O + "robe-perles-1.jpg", "Robe Perles — Signature Louata"],
+  [O + "robe-fleurie-1.jpg", "Robe fleurie — Collection femme"],
+  [O + "ensemble-corporate-2.jpg", "Ensemble corporate en adiré"],
+  [O + "ensemble-rose-1.jpg", "Ensemble deux pièces"],
+  [O + "homme-rayures-2.jpg", "Chemise homme rayée"],
 ];
-export const FEATURED = ["robe-signature", "ensemble-tailleur", "robe-pagne-moderne", "chemise-homme", "tenue-sur-mesure", "accessoire-tissu"];
+export const FEATURED = ["robe-signature", "ensemble-tailleur", "robe-pagne-moderne", "chemise-homme", "ensemble-deux-pieces", "accessoire-tissu"];
 export const CONJ: [string, string][] = [
   ["Je", "rayonne"],
   ["Tu", "rayonnes"],
@@ -110,6 +169,7 @@ export type Zone = keyof typeof SHIPPING;
 
 export const collectionBySlug = (s: string) => COLLECTIONS.find(c => c.slug === s);
 export const productBySlug = (s: string) => PRODUCTS.find(p => p.slug === s);
+export const serviceBySlug = (s: string) => SERVICES.find(x => x.slug === s);
 export const eventBySlug = (s: string) => EVENTS.find(e => e.slug === s);
 export const eventsForProduct = (s: string) => EVENTS.filter(e => e.products.includes(s));
 
@@ -122,13 +182,34 @@ export function completeTheLook(p: Product, n = 4): Product[] {
   return PRODUCTS.filter(x => x.slug !== p.slug && x.cat !== p.cat).slice(0, n);
 }
 export const LOOKBOOK: LookItem[] = [
-  { src: PH + "fondatrice.jpg", w: 865, h: 722, g: "LOUATA" },
-  { src: PH + "hero.jpg", w: 1200, h: 1500, g: "Signature" },
-  { src: PH + "ensemble.jpg", w: 1000, h: 1250, g: "Femme" },
-  { src: PH + "pret-a-porter.jpg", w: 1000, h: 1250, g: "Prêt-à-porter" },
-  { src: PH + "robe.jpg", w: 1000, h: 1250, g: "Femme" },
-  { src: PH + "homme.jpg", w: 1000, h: 1250, g: "Homme" },
-  { src: PH + "sur-mesure.jpg", w: 1000, h: 1250, g: "Sur-mesure" },
-  { src: PH + "atelier.jpg", w: 1200, h: 900, g: "L'atelier" },
-  { src: PH + "accessoire.jpg", w: 1000, h: 1250, g: "Accessoires" },
+  { src: O + "robe-perles-1.jpg", w: 1350, h: 1800, g: "Signature — Robe Perles" },
+  { src: O + "robe-fleurie-1.jpg", w: 1350, h: 1800, g: "Femme — Robe fleurie" },
+  { src: O + "ensemble-corporate-1.jpg", w: 1440, h: 1800, g: "Signature — Ensemble corporate" },
+  { src: O + "homme-rayures-1.jpg", w: 1441, h: 1800, g: "Homme — Chemise rayée" },
+  { src: O + "ensemble-rose-1.jpg", w: 1440, h: 1800, g: "Femme — Ensemble rose" },
+  { src: O + "robe-noire-1.jpg", w: 1012, h: 1800, g: "Femme — Robe noire" },
+  { src: O + "accessoire-jiwe-1.jpg", w: 1440, h: 1800, g: "Accessoires — Parure ORIGINE" },
+  { src: O + "defile-1.jpg", w: 1440, h: 1800, g: "Cérémonie — Défilé" },
+  { src: O + "homme-blanc-1.jpg", w: 1440, h: 1800, g: "Homme — Ensemble blanc" },
+  { src: O + "robe-perles-2.jpg", w: 1350, h: 1800, g: "Signature — Robe Perles" },
+  { src: O + "robe-fleurie-2.jpg", w: 1350, h: 1800, g: "Femme — Robe fleurie" },
+  { src: O + "ensemble-corporate-2.jpg", w: 1440, h: 1800, g: "Signature — Ensemble corporate" },
+  { src: O + "homme-rayures-2.jpg", w: 1441, h: 1800, g: "Homme — Chemise rayée" },
+  { src: O + "ensemble-rose-2.jpg", w: 1439, h: 1800, g: "Femme — Ensemble rose" },
+  { src: O + "robe-noire-2.jpg", w: 1440, h: 1800, g: "Femme — Robe noire" },
+  { src: O + "accessoire-jiwe-2.jpg", w: 1440, h: 1800, g: "Accessoires — Parure ORIGINE" },
+  { src: O + "defile-2.jpg", w: 1440, h: 1799, g: "Cérémonie — Défilé" },
+  { src: O + "homme-blanc-2.jpg", w: 1440, h: 1795, g: "Homme — Ensemble blanc" },
+  { src: O + "ensemble-corporate-3.jpg", w: 1440, h: 1800, g: "Signature — Ensemble corporate" },
+  { src: O + "robe-fleurie-3.jpg", w: 1350, h: 1800, g: "Femme — Robe fleurie" },
+  { src: O + "accessoire-sacs.jpg", w: 1456, h: 1104, g: "Accessoires — Sacs en tissu" },
+  { src: O + "couple-tradition-1.jpg", w: 1200, h: 1500, g: "Cérémonie — Couple en tenues Louata" },
+  { src: O + "look-dore.jpg", w: 1350, h: 1800, g: "Sur-mesure — Look doré" },
+  { src: O + "homme-noir.jpg", w: 1526, h: 1526, g: "Homme — Tenue noire" },
+  { src: O + "accessoire-jiwe-3.jpg", w: 1440, h: 1800, g: "Accessoires — Parure ORIGINE" },
+  { src: O + "evenement-06.jpg", w: 1350, h: 1800, g: "Événements — Brunch Louata" },
+  { src: O + "evenement-09.jpg", w: 1350, h: 1800, g: "Événements — Atelier créatif" },
+  { src: O + "evenement-10.jpg", w: 1350, h: 1800, g: "Atelier — Perlage" },
+  { src: O + "evenement-18.jpg", w: 1350, h: 1800, g: "Événements — Brunch Louata" },
+  { src: O + "ensemble-corporate-4.jpg", w: 1440, h: 1800, g: "Signature — Ensemble corporate" },
 ];

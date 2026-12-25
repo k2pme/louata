@@ -44,7 +44,7 @@ export function burstAt(el: HTMLElement) {
 /** Fait voler `src` depuis `from` jusqu'au panier. `done` est appelé à l'arrivée. */
 export function flyToCart(src: string, from: DOMRect, done?: () => void) {
   const target = cartTarget();
-  if (!target || reduced()) { done?.(); if (target) burstAt(target); return; }
+  if (!target || reduced()) { done?.(); if (target && !reduced()) burstAt(target); return; }
   const t = target.getBoundingClientRect();
   const w = Math.min(from.width, 220), h = w * 1.25;
   const x0 = from.left + from.width / 2 - w / 2, y0 = from.top + from.height / 2 - h / 2;
@@ -57,7 +57,7 @@ export function flyToCart(src: string, from: DOMRect, done?: () => void) {
   inner.style.backgroundImage = `url("${src}")`;
   outer.appendChild(inner); document.body.appendChild(outer);
 
-  const dur = 900;
+  const dur = 680;
   outer.animate([{ transform: "translateX(0)" }, { transform: `translateX(${dx}px)` }], { duration: dur, easing: "cubic-bezier(.45,0,.55,1)", fill: "forwards" });
   inner.animate([
     { transform: "translateY(0) scale(1) rotate(0deg)", borderRadius: "14px", opacity: 1 },

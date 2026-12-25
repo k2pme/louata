@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   creator: "Clodlin MANTSILA",
   robots: { index: false, follow: false },
 };
-export const viewport: Viewport = { themeColor: "#1b140e" };
+export const viewport: Viewport = { themeColor: "#945534" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -31,7 +31,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <StoreProvider>
           <ScrollFx />
           <SmoothScroll />
-          <div className="demo-bar"><b>MAQUETTE</b> — Proposition de site développée par Clodlin MANTSILA pour {BRAND.name}. Photos provisoires. Prix, tailles et textes sont indicatifs.</div>
+          <div className="demo-bar"><b>MAQUETTE</b> — Proposition de site développée par Clodlin MANTSILA pour {BRAND.name}. Photos officielles issues des réseaux sociaux LOUATA. Prix, tailles et textes sont indicatifs.</div>
           <div className="flag"><i /><i /><i /></div>
           <Header />
           <main>{children}</main>

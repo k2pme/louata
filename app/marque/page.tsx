@@ -52,6 +52,9 @@ export default function Marque() {
               </Link>
             ))}
           </div>
+          <p style={{ marginTop: "1.5rem" }}>
+            <Link href="/sur-mesure" className="more">Sur-mesure, cérémonie & retouches — les services de l&apos;atelier →</Link>
+          </p>
         </div>
       </section>
     </>

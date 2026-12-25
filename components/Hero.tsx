@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { BRAND, CONJ, FEATURED, HERO_SLIDES, WA_LINK, collectionBySlug, productBySlug } from "@/lib/data";
-import NkIcon from "./NkIcon";
 import { useStore } from "./Store";
 
 const reduced = () => typeof window !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -16,7 +15,7 @@ function Slides() {
     const t = setInterval(() => setI(x => (x + 1) % HERO_SLIDES.length), 3800);
     return () => clearInterval(t);
   }, []);
-  const [src, label] = HERO_SLIDES[i] ?? HERO_SLIDES[0];
+  const [, label] = HERO_SLIDES[i] ?? HERO_SLIDES[0];
   return (
     <figure className="ph ph-main slides" aria-label={`Univers ${BRAND.name}`}>
       {HERO_SLIDES.map(([s, t], j) => <Image key={s + j} src={s} alt={t} fill sizes="(max-width:960px) 100vw, 700px" priority={j === 0} className={j === i ? "on" : undefined} />)}
@@ -70,7 +69,7 @@ function Conjugation() {
     return () => clearInterval(t);
   }, []);
   return (
-    <p className="conj">
+    <p className="conj" aria-label="Je rayonne, tu rayonnes, elle rayonne, nous rayonnons, vous rayonnez, ils rayonnent">
       <span key={"p" + i} className={`pr${i ? " swap" : ""}`}>{CONJ[i][0]}</span>
       <span key={"v" + i} className={`vb${i ? " swap" : ""}`}>{CONJ[i][1]}</span>
     </p>
@@ -92,20 +91,27 @@ export default function Hero() {
   }, []);
 
   return (
+    <>
     <section className="hero" ref={ref}>
       <div className="wrap hero-in">
-        <div>
+        <div className="hero-copy">
           <p className="kicker">{BRAND.city} — depuis {BRAND.founded}</p>
-          <h1 className="wordmark" aria-label={BRAND.name}>
-            <span aria-hidden="true">{BRAND.name.split("").map((l, i) => <span key={i} className="ch" style={{ animationDelay: `${.1 + i * .06}s` }}>{l}</span>)}</span>
+          <h1 className="hero-logo" aria-label={`${BRAND.name} — ${BRAND.promise}`}>
+            <Image src="/brand/logo-louata-mot-clair.png" alt={BRAND.name} width={908} height={272} priority sizes="(max-width:960px) 80vw, 520px" />
           </h1>
-          <p className="sub">Made in Congo</p>
+          <p className="hero-promise">{BRAND.promise}</p>
+          <p className="hero-lead">Depuis {BRAND.founded}, la maison {BRAND.name} habille celles et ceux qui veulent porter local avec élégance : des pièces modernes, confectionnées à la main à {BRAND.city}.</p>
           <Conjugation />
           <p className="slogan">« {BRAND.slogan} »</p>
           <div className="cta">
             <Link href="/boutique" className="btn btn-light">Découvrir la collection →</Link>
             <a href={WA_LINK} target="_blank" rel="noopener" className="btn btn-ghost">Commander sur WhatsApp</a>
           </div>
+          <ul className="hero-tags" aria-label="Savoir-faire LOUATA">
+            <li>100% Made in Congo</li>
+            <li>Prêt-à-porter</li>
+            <li>Sur-mesure</li>
+          </ul>
         </div>
         <div className="collage">
           <Slides />
@@ -114,13 +120,22 @@ export default function Hero() {
           <div className="seal" aria-hidden="true">
             <svg className="ring" viewBox="0 0 200 200">
               <defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
-              <circle cx="100" cy="100" r="98" fill="#f7f3ec" />
-              <text style={{ fontFamily: "var(--sans)" }} fontSize="13.5" fontWeight="700" letterSpacing="3.2" fill="#0b0a09"><textPath href="#circ">LOUATA • MADE IN CONGO • BRAZZAVILLE • </textPath></text>
+              <circle cx="100" cy="100" r="98" fill="#f1e6d6" />
+              <text style={{ fontFamily: "var(--sans)" }} fontSize="13.5" fontWeight="700" letterSpacing="3.2" fill="#945534"><textPath href="#circ">LOUATA • MADE IN CONGO • BRAZZAVILLE • </textPath></text>
             </svg>
-            <div className="ic"><NkIcon size={30} /></div>
+            <div className="ic"><span className="seal-star">✦</span></div>
           </div>
         </div>
       </div>
     </section>
+    <div className="brand-strip" aria-label="La maison LOUATA en chiffres">
+      <div className="wrap brand-strip-grid">
+        <div><b>2019</b><span>Année de création</span></div>
+        <div><b>100%</b><span>Confection congolaise</span></div>
+        <div><b>2</b><span>Prêt-à-porter & sur-mesure</span></div>
+        <div><b>242</b><span>Brazzaville, Congo</span></div>
+      </div>
+    </div>
+    </>
   );
 }

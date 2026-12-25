@@ -1,19 +1,20 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { COLLECTIONS, PRODUCTS, type Product } from "@/lib/data";
 import ProductCard from "./ProductCard";
 import { useStore } from "./Store";
+import { useFocusTrap } from "@/lib/useFocusTrap";
 
 /* ---------- Critères ---------- */
 const CATS: [string, string][] = [["vetement", "Vêtements"], ["accessoire", "Accessoires"]];
-const SIZES = ["S", "M", "L", "XL", "XXL", "38", "40", "42", "44", "46", "Unique", "Sur mesure"];
+const SIZES = ["S", "M", "L", "XL", "XXL", "Unique"];
 const PRICES: [string, string, number, number][] = [
   ["p1", "Moins de", 0, 20000], ["p2", "", 20000, 50000], ["p3", "", 50000, 100000], ["p4", "Plus de", 100000, Infinity],
 ];
 const SORTS: [string, string][] = [["", "Pertinence"], ["prix-asc", "Prix croissant"], ["prix-desc", "Prix décroissant"], ["nom", "Nom A → Z"]];
-const SOON = ["Bientôt", "Sur commande"];
+const SOON = ["Bientôt"];
 
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const list = (v: string | null) => (v ? v.split(",").filter(Boolean) : []);
@@ -80,6 +81,8 @@ export default function ShopGrid() {
   const f = useMemo(() => readParams(new URLSearchParams(sp.toString())), [sp]);
   const [q, setQ] = useState(f.q);
   const [open, setOpen] = useState(false);
+  const sideRef = useRef<HTMLElement>(null);
+  useFocusTrap(sideRef, open);
 
   const push = (n: Partial<F>) => {
     const m = { ...f, ...n };
@@ -129,7 +132,7 @@ export default function ShopGrid() {
 
   return (
     <div className="shop">
-      <aside className={`side${open ? " on" : ""}`} aria-label="Recherche et filtres" data-lenis-prevent>
+      <aside ref={sideRef} tabIndex={-1} className={`side${open ? " on" : ""}`} aria-label="Recherche et filtres" data-lenis-prevent>
         <div className="side-head"><b>Filtres</b><button className="x" onClick={() => setOpen(false)} aria-label="Fermer les filtres">×</button></div>
 
         <div className="search">

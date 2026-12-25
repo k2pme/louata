@@ -1,5 +1,5 @@
+import Image from "next/image";
 import Link from "next/link";
-import NkIcon from "./NkIcon";
 
 export default function PageHead({ eyebrow, title, lead, crumbs, compact }: { eyebrow: string; title: string; lead?: React.ReactNode; crumbs?: [string, string][]; compact?: boolean }) {
   return (
@@ -14,7 +14,7 @@ export default function PageHead({ eyebrow, title, lead, crumbs, compact }: { ey
         <h1>{title}</h1>
         {lead && <p className="lead">{lead}</p>}
       </div>
-      <span className="ghost" aria-hidden="true"><NkIcon size={220} /></span>
+      <span className="ghost" aria-hidden="true"><Image src="/brand/logo-louata-mot-clair.png" alt="" width={908} height={272} /></span>
     </section>
   );
 }

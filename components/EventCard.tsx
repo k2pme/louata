@@ -10,6 +10,7 @@ export default function EventCard({ e }: { e: NkEvent }) {
   const v = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const el = v.current; if (!el) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const io = new IntersectionObserver(([x]) => { if (x.isIntersecting) el.play().catch(() => {}); else el.pause(); }, { threshold: .3 });
     io.observe(el);
     return () => io.disconnect();
